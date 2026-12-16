@@ -1,3 +1,7 @@
+# Repositorio
+https://github.com/wiliend69/Maquetacion-IA
+
+
 # cómo funciona la transpiración en las pl
 
 **User - --**
