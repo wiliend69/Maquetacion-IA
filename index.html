@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgroVoz IA - Asistente del Campo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="asistente">
+    <header>
+      <div class="encabezado-top">
+        <h1>🌱 AgroVoz IA · Asistente de Cosecha</h1>
+        <span class="estado-red">📶 Modo rural activo</span>
+      </div>
+      <p class="aviso">⚠️ Respuestas generadas con IA: verifica las dosis de insumos con un agrónomo local antes de aplicar.</p>
+    </header>
+
+    <section class="chat" id="chat">
+      <!-- Estado vacío (se muestra al cargar por primera vez) -->
+      <div class="chat-vacio" id="estado-vacio" role="status" aria-live="polite">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <h2>¡Hola, campesino! 👋</h2>
+        <p>Soy AgroVoz IA. Pregúntame por plagas, precios, clima o insumos.<br>Funciona con texto, foto de hoja o nota de voz.</p>
+        <div class="ejemplos" role="group" aria-label="Ejemplos de preguntas">
+          <button type="button" class="ejemplo-btn" data-ejemplo="📷 ¿Qué tiene esta hoja de café?">📷 Hoja de café</button>
+          <button type="button" class="ejemplo-btn" data-ejemplo="💰 ¿A cómo está el bulto de papa en Corabastos?">💰 Precio papa</button>
+          <button type="button" class="ejemplo-btn" data-ejemplo="🌧️ ¿Va a llover esta semana en mi vereda?">🌧️ Clima</button>
+          <button type="button" class="ejemplo-btn" data-ejemplo="🌿 Recomiéndame fungicida para roya">🌿 Fungicida</button>
+        </div>
+      </div>
+
+      <!-- Conversación de ejemplo (se oculta al interactuar) -->
+      <div class="conversacion-ejemplo" id="conversacion-ejemplo">
+        <div class="mensaje usuario">
+          📷 <em>[Foto enviada: hoja_cafe.jpg]</em><br>
+          ¿Qué tiene esta mata de café y a cómo está la carga hoy?
+        </div>
+
+        <div class="mensaje asistente">
+          Parece <strong>roya del cafeto</strong> (manchas amarillas bajo la hoja). Te recomiendo aplicar fungicida cúprico en las primeras horas de la mañana.<br><br>
+          💰 <strong>Precio hoy:</strong> Carga de café pergamino seco a <strong>$2.180.000 COP</strong>.
+          <p class="fuente">Fuentes: <a href="https://www.federacafe.org/boletin" target="_blank" rel="noopener">Boletín Federacafé</a> · <a href="https://www.centralmayoristaantioquia.com" target="_blank" rel="noopener">Central Mayorista de Antioquia</a></p>
+        </div>
+
+        <div class="mensaje usuario">
+          🎤 <em>Nota de voz (0:08): "¿Me puedes pedir el insumo a crédito?"</em>
+        </div>
+
+        <div class="mensaje asistente error">
+          No tengo acceso a compras ni créditos directos. Consulta disponibilidad en la cooperativa de tu vereda.
+        </div>
+      </div>
+    </section>
+
+    <form id="formulario">
+      <label for="pregunta">Tu consulta (texto, foto de hoja o audio)</label>
+      <div class="controles-input">
+        <button type="button" class="btn-media" title="Subir foto de cultivo" id="btn-foto">📷</button>
+        <button type="button" class="btn-media" title="Grabar nota de voz" id="btn-audio">🎤</button>
+        <input id="pregunta" placeholder="Ej.: ¿a cómo está el bulto de papa en Corabastos?">
+        <button type="submit" class="btn-enviar">Enviar</button>
+      </div>
+    </form>
+
+    <a class="humano" href="#" id="btn-humano">👨‍🌾 Hablar con un ingeniero agrónomo</a>
+
+    <!-- Sección: Qué mejoramos tras probar con campesinos -->
+    <details class="mejoras" id="mejoras">
+      <summary>📝 Qué mejoramos tras probar con campesinos</summary>
+      <ul>
+        <li><strong>Botones más grandes</strong>: de 40px a 48px mínimo para dedos con guantes o tierra.</li>
+        <li><strong>Contraste al sol</strong>: fondo verde oscuro (#1b3320) y texto blanco/amarillo legible a plena luz.</li>
+        <li><strong>Modo rural offline</strong>: guarda la pregunta en cola y la envía cuando hay señal (badge 📶).</li>
+        <li><strong>Voz a texto local</strong>: usa Web Speech API del navegador, no sube audio a servidor.</li>
+        <li><strong>Error honesto visible</strong>: burbuja rosa distinta, no parece "fallo del sistema" sino "límite claro".</li>
+        <li><strong>Fuentes clicables</strong>: abren en pestaña nueva (target="_blank") para no perder el chat.</li>
+        <li><strong>Ejemplos táctiles</strong>: chips abajo del saludo evitan teclear en el campo.</li>
+        <li><strong>Modal humano</strong>: WhatsApp, llamada y email en un solo toque, sin salir de la app.</li>
+      </ul>
+    </details>
+  </main>
+
+  <!-- Modal para hablar con humano -->
+  <div class="modal-humano" id="modal-humano" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="contenido">
+      <h3 id="modal-titulo">👨‍🌾 Contactar ingeniero agrónomo</h3>
+      <p>Elige cómo prefieres comunicarte. Te conectamos gratis.</p>
+      <div class="opciones">
+        <a class="btn-opcion btn-whatsapp" href="https://wa.me/573001234567?text=Hola%2C%20necesito%20asesor%C3%ADa%20agr%C3%B3nomica%20desde%20AgroVoz%20IA" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.48-1.653-1.68-.173-.2-.017-.414.13-.645.149-.23.398-.586.727-.964.33-.376.675-.89.765-1.136.09-.246.048-.459-.025-.66-.084-.22-.368-.568-.646-.748-.277-.179-1.02-.422-1.733-.614-.747-.204-1.532-.395-2.144-.562-.778-.213-1.474-.4-2.074-.557-.63-.162-1.255-.293-1.773-.348a.56.56 0 0 0-.52-.104.59.59 0 0 0-.52.12c-.658.213-1.756.797-2.473 2.472-.337.79-.43 1.68-.482 2.51-.05.796.266 1.928.98 2.782.709.848 2.117 2.273 3.527 3.25 1.06.726 1.93 1.195 2.47 1.375.54.18 1.435.213 1.912.07.407-.123 1.093-.644 1.372-1.002.24-.32.438-.837.51-1.152.082-.33.086-.67.047-.936a2.05 2.05 0 0 0-.688-1.832 33.6 33.6 0 0 1-.632-2.177c-.168-.477-.413-.885-.72-1.33-.32-.464-.74-.838-.886-1.01z"/></svg>
+          WhatsApp
+        </a>
+        <a class="btn-opcion btn-telefono" href="tel:+573001234567">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Llamar: +57 300 123 4567
+        </a>
+        <a class="btn-opcion btn-email" href="mailto:agronomo@agrovoz.io?subject=Consulta%20desde%20AgroVoz%20IA&body=Hola%2C%20necesito%20asesor%C3%ADa%20agr%C3%B3nomica%3A">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+          Email: agronomo@agrovoz.io
+        </a>
+      </div>
+      <button class="cerrar" id="cerrar-modal" aria-label="Cerrar">Cerrar</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
